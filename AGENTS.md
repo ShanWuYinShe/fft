@@ -21,7 +21,7 @@ npm run preview   # 预览构建产物
 
 重活（依赖安装、全量构建）一律交给 GitHub Actions，本地只跑秒级检查。
 完整流程见全局 skill `github-ci-flow`：开发分支推送 → `gh pr create` → `gh pr checks --watch`
-全绿 → `gh pr merge --rebase --delete-branch` → 本地 `git pull --ff-only` 并清理 worktree。
+全绿 → `gh pr merge --rebase --delete-branch` → 本地 `git pull --ff-only`。worktree 交由当前 harness 管理。
 
 - 本地（提交前，秒级）：`cd wave-warden && npx tsc --noEmit`（全量类型检查，实测约 1s）
 - CI 覆盖（`.github/workflows/ci.yml`，job `wave-warden (Vite build)`）：`npm ci` + `npm run build`（`tsc --noEmit` 类型检查 + `vite build` 构建），push main 与 PR 均触发
